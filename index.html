@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Italy & Spain Dream Vacation — September/October 2027</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --gold: #c9a94e;
+  --gold-light: #e8d48b;
+  --navy: #1a1f3a;
+  --navy-light: #2a3154;
+  --cream: #f5f0e8;
+  --cream-dark: #e8dfd0;
+  --terracotta: #c0634f;
+  --sea: #3d7c8c;
+  --sea-light: #5da0ad;
+  --olive: #6b7c3f;
+  --sand: #d4c5a0;
+  --white: #ffffff;
+  --text: #2c2820;
+  --text-light: #6b6458;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1e2d4a 40%, var(--sea) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+  padding: env(safe-area-inset-top, 0px) 0 0 0;
+}
+@supports not (height: 100svh) {
+  .hero { height: -webkit-fill-available; }
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(201,169,78,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(61,124,140,0.2) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 2; padding: 2rem; }
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--cream);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--sand);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  margin-top: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.hero-details {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-detail {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(201,169,78,0.25);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  backdrop-filter: blur(8px);
+  min-width: 140px;
+}
+.hero-detail .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.hero-detail .value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--cream);
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* NAVIGATION */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.toc-inner {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 0;
+}
+.toc a {
+  padding: 1rem 1.25rem;
+  color: var(--sand);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: all 0.3s;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+.toc a:hover {
+  color: var(--gold-light);
+  background: rgba(201,169,78,0.08);
+  border-bottom-color: var(--gold);
+}
+
+/* SECTIONS */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.section-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.section-header .rule {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 1rem auto;
+}
+.section-header p {
+  color: var(--text-light);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* DIVIDERS */
+.divider {
+  height: 120px;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 50%, var(--cream) 100%);
+  position: relative;
+}
+.divider::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+/* ITINERARY TABS */
+.itin-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.itin-tab {
+  padding: 0.85rem 2rem;
+  border: 2px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+.itin-tab.active, .itin-tab:hover {
+  background: var(--navy);
+  color: var(--gold-light);
+}
+
+/* DAY CARDS */
+.day-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border-left: 4px solid var(--gold);
+  position: relative;
+}
+.day-card.travel { border-left-color: var(--sea); }
+.day-card.relax { border-left-color: var(--olive); }
+.day-card .day-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.day-card.travel .day-label { color: var(--sea); }
+.day-card.relax .day-label { color: var(--olive); }
+.day-card h3 {
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+.day-card .location {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.day-card .activities {
+  display: grid;
+  gap: 0.75rem;
+}
+.activity {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.activity .time {
+  min-width: 70px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sea);
+  padding-top: 2px;
+}
+.activity .desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.activity .desc strong { color: var(--navy); }
+.tip {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(201,169,78,0.08);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+.tip::before { content: '💡 '; }
+
+/* BUDGET TABLE */
+.budget-section { background: var(--white); border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+.budget-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.budget-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  border-bottom: 2px solid var(--navy);
+}
+.budget-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--cream-dark);
+  font-size: 0.95rem;
+}
+.budget-table td:last-child { text-align: right; font-weight: 600; }
+.budget-table tr.subtotal td {
+  font-weight: 700;
+  border-top: 2px solid var(--navy);
+  border-bottom: none;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+.budget-table .cat { color: var(--gold); font-weight: 600; }
+.budget-range {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: 12px;
+  color: var(--cream);
+}
+.budget-range .total {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* CHECKLIST */
+.checklist { list-style: none; }
+.checklist li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+}
+.checklist .check {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.timeline-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--terracotta);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* CONSIDERATIONS */
+.consider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.consider-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  border-top: 3px solid var(--gold);
+}
+.consider-card h4 {
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.consider-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.tag.adventure { background: rgba(61,124,140,0.12); color: var(--sea); }
+.tag.relax { background: rgba(107,124,63,0.12); color: var(--olive); }
+.tag.offbeat { background: rgba(192,99,79,0.12); color: var(--terracotta); }
+.tag.water { background: rgba(61,124,140,0.2); color: #2a5f6c; }
+
+/* MAP */
+.map-container {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 450px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  margin: 2rem 0;
+}
+
+/* LINKS */
+.link-list { list-style: none; display: grid; gap: 0.5rem; }
+.link-list a {
+  display: block;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  border-left: 3px solid var(--gold);
+}
+.link-list a:hover { background: rgba(201,169,78,0.08); transform: translateX(4px); }
+.link-list .link-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--navy);
+  color: var(--sand);
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.85rem;
+}
+.footer .closing {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--gold-light);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .section { padding: 2.5rem 1.25rem; }
+  .hero { min-height: 100svh; height: auto; padding: 4rem 1rem 3rem; }
+  .hero-content { padding: 1rem; }
+  .hero h1 { font-size: 2.2rem; line-height: 1.25; }
+  .hero-sub { font-size: 0.85rem; letter-spacing: 0.1em; }
+  .hero-details { flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+  .hero-detail { padding: 0.75rem 1.25rem; min-width: 120px; }
+  .scroll-hint { position: relative; bottom: auto; margin-top: 1.5rem; transform: none; left: auto; }
+  .itin-tabs { flex-direction: column; align-items: stretch; }
+  .day-card { padding: 1.5rem; }
+  .activity { flex-direction: column; gap: 0.25rem; }
+  .activity .time { min-width: auto; }
+  .toc-inner { gap: 0; }
+  .toc a { padding: 0.85rem 1rem; font-size: 0.7rem; }
+}
+
+a.itin-link { color: var(--sea); text-decoration: none; border-bottom: 1px dotted var(--sea); transition: all 0.2s; }
+a.itin-link:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Venice, the Riviera<br>& <em>Barcelona</em></h1>
+    <div class="hero-sub">A Once-in-a-Lifetime Journey — 12 Days</div>
+    <div class="hero-details">
+      <div class="hero-detail">
+        <div class="label">When</div>
+        <div class="value">Sep–Oct 2027</div>
+      </div>
+      <div class="hero-detail">
+        <div class="label">Duration</div>
+        <div class="value">10 + 2 Travel</div>
+      </div>
+      <div class="hero-detail">
+        <div class="label">Budget</div>
+        <div class="value">$6,000–$8,000</div>
+      </div>
+      <div class="hero-detail">
+        <div class="label">Style</div>
+        <div class="value">65% Adventure</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ Scroll to begin</div>
+</div>
+
+<!-- NAV -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#overview">Overview</a>
+    <a href="#map">Route Map</a>
+    <a href="#option-a">Itinerary A</a>
+    <a href="#option-b">Itinerary B</a>
+    <a href="#budget">Budget</a>
+    <a href="#consider">Activities</a>
+    <a href="#links">Resources</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="section" id="overview">
+  <div class="section-header">
+    <h2>The Vision</h2>
+    <div class="rule"></div>
+    <p>Two itinerary options built around what matters most to you: Venice at the heart, Sagrada Família as the finale, and scenic trains connecting everything in between.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+    <div style="background: var(--white); border-radius: 12px; padding: 1.5rem; text-align: center;">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏛️</div>
+      <h4 style="color: var(--navy);">Venice</h4>
+      <p style="font-size: 0.9rem; color: var(--text-light);">3–4 full days immersed in canals, bacari culture, lagoon islands, and getting beautifully lost. Your home base and the heart of this trip.</p>
+    </div>
+    <div style="background: var(--white); border-radius: 12px; padding: 1.5rem; text-align: center;">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚂</div>
+      <h4 style="color: var(--navy);">Scenic Train Corridor</h4>
+      <p style="font-size: 0.9rem; color: var(--text-light);">The Italian & French Riviera by rail — Cinque Terre, the Ligurian coast, and the Côte d'Azur. One of Europe's great train journeys.</p>
+    </div>
+    <div style="background: var(--white); border-radius: 12px; padding: 1.5rem; text-align: center;">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">⛪</div>
+      <h4 style="color: var(--navy);">Barcelona</h4>
+      <p style="font-size: 0.9rem; color: var(--text-light);">Sagrada Família, the Gothic Quarter, the Gràcia neighborhood, beachside relaxation, and Catalan culture to close your journey.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 2.5rem; padding: 1.5rem; background: rgba(201,169,78,0.08); border-radius: 12px;">
+    <h4 style="color: var(--navy); margin-bottom: 0.5rem; font-size: 1.2rem;">Why September/October Is Perfect</h4>
+    <p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.7;">Late September into early October is the sweet spot for this route. Venice's summer crush eases up — the air cools to the mid-60s/low-70s°F, perfect walking weather. The light turns golden and soft. Cinque Terre's trails are at their best with fewer hikers. The French Riviera empties of its August holiday crowds. And Barcelona in October is ideal — warm enough for beaches (mid-70s°F), cool enough to wander neighborhoods all day. You'll catch the tail end of the Mediterranean's warmth without the peak-season prices or crowds.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ROUTE MAP -->
+<div class="section" id="map">
+  <div class="section-header">
+    <h2>Your Route</h2>
+    <div class="rule"></div>
+    <p>Eugene → Venice → Cinque Terre → Nice → Barcelona → home. All surface travel by scenic train after your initial flight.</p>
+  </div>
+  <div class="map-container" id="route-map"></div>
+  <div style="text-align: center; margin-top: 1rem;">
+    <span class="tag adventure">✈ Fly: Eugene → Venice</span>
+    <span class="tag" style="background: rgba(201,169,78,0.15); color: #8a7530;">🚂 Train: Venice → Cinque Terre → Nice → Barcelona</span>
+    <span class="tag adventure">✈ Fly: Barcelona → Eugene</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ITINERARY A -->
+<div class="section" id="option-a">
+  <div class="section-header">
+    <h2>Itinerary A — The Coastal Corridor</h2>
+    <div class="rule"></div>
+    <p>Maximum scenic train time with an overnight stop in Nice along the French Riviera. Best for travelers who want to savor the journey between destinations.</p>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-card travel">
+    <div class="day-label">Day 1 — Travel Day</div>
+    <h3>Eugene to Venice</h3>
+    <div class="location">Eugene (EUG) → Portland (PDX) → Venice Marco Polo (VCE)</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc">Fly from <strong>Eugene or Portland</strong> with one connection (typically via Seattle, San Francisco, or a European hub like Amsterdam or Paris). Total travel time: ~16–20 hours including layover.</div>
+      </div>
+    </div>
+    <div class="tip">Portland (PDX) offers more direct European routes and typically better fares — ~$600–900 round trip per person to Venice in September. Book 6+ months ahead. Consider open-jaw: fly INTO Venice, fly OUT of Barcelona for flexibility.</div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-label">Day 2 — Arrival</div>
+    <h3>Arrive in Venice</h3>
+    <div class="location">Venice — Cannaregio or Dorsoduro neighborhood</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Afternoon</div>
+        <div class="desc">Arrive at <strong>Marco Polo Airport</strong>. Take the <a class="itin-link" href="https://www.alilaguna.it/en/" target="_blank"><strong>Alilaguna water bus</strong></a> (€15/person) into the city — your first unforgettable moment as Venice materializes from the lagoon. Check into your hotel in <strong>Cannaregio or Dorsoduro</strong> (quieter, more local neighborhoods).</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Shake off the jet lag with an <strong>"andar a ombra"</strong> — a traditional Venetian bar crawl through bacari (wine bars). Sip <em>ombra</em> (small glasses of wine) and eat <em>cicchetti</em> (Venetian tapas). Start near the Rialto area. Let the winding alleys guide you. No map needed — getting lost is the point.</div>
+      </div>
+    </div>
+    <div class="tip">Resist the urge to rush to St. Mark's on arrival. This evening is about calibrating to Venice's rhythm — slow, water-lapped, lantern-lit. The big sights will be better when you're rested.</div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-label">Day 3 — Venice</div>
+    <h3>The Grand Tour (Your Way)</h3>
+    <div class="location">Venice — San Marco, San Polo, Dorsoduro</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">8:00 AM</div>
+        <div class="desc"><a class="itin-link" href="https://www.basilicasanmarco.it/en/" target="_blank"><strong>St. Mark's Basilica</strong></a> <strong>& Piazza San Marco</strong> — arrive at opening to beat the crowds. The golden mosaics are staggering in morning light. Skip the line with advance tickets (€3 reservation).</div>
+      </div>
+      <div class="activity">
+        <div class="time">10:00 AM</div>
+        <div class="desc">Wander to the <strong>Rialto Fish Market (Pescheria)</strong> — a sensory explosion of fresh seafood, local shoppers, and centuries of tradition. Open mornings, Tuesday–Saturday.</div>
+      </div>
+      <div class="activity">
+        <div class="time">12:00 PM</div>
+        <div class="desc">Lunch at a neighborhood <em>trattoria</em> in <strong>San Polo</strong>. Try <em>sarde in saor</em> (sweet & sour sardines) or <em>risotto al nero di seppia</em> (squid ink risotto).</div>
+      </div>
+      <div class="activity">
+        <div class="time">2:00 PM</div>
+        <div class="desc"><strong>Dorsoduro exploration</strong> — visit the <a class="itin-link" href="https://www.scuolagrandesanrocco.org/home-en/" target="_blank"><strong>Scuola Grande di San Rocco</strong></a> (Tintoretto's masterpiece cycle, far fewer crowds than the Doge's Palace). See the <strong>Squero di San Trovaso</strong>, one of Venice's last gondola boatyards, viewable from across the canal.</div>
+      </div>
+      <div class="activity">
+        <div class="time">5:30 PM</div>
+        <div class="desc"><strong>Sunset gondola ride</strong> through the quieter back canals. Yes, it's €80–100 for 30 min, but this is your dream trip. Ask for the smaller canals, not the Grand Canal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card relax">
+    <div class="day-label">Day 4 — Venice (Relax / Adventure)</div>
+    <h3>The Lagoon Islands</h3>
+    <div class="location">Venice — Burano, Torcello, Lido</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">9:00 AM</div>
+        <div class="desc">Take the <a class="itin-link" href="https://www.veneziaunica.it/en" target="_blank"><strong>vaporetto</strong></a> <strong>to Burano</strong> (~45 min). This rainbow-painted fishing village is jaw-droppingly photogenic. Wander the canals, visit the lace shops, see the charmingly crooked bell tower of San Martino Church.</div>
+      </div>
+      <div class="activity">
+        <div class="time">11:30 AM</div>
+        <div class="desc">Short boat hop to <a class="itin-link" href="https://en.wikipedia.org/wiki/Torcello" target="_blank"><strong>Torcello</strong></a> — Venice's oldest settlement. It feels like stepping back 1,000 years. Utterly peaceful, with Byzantine mosaics in the cathedral that rival St. Mark's. Hemingway used to write here.</div>
+      </div>
+      <div class="activity">
+        <div class="time">2:00 PM</div>
+        <div class="desc">Return to <a class="itin-link" href="https://en.wikipedia.org/wiki/Lido_di_Venezia" target="_blank"><strong>Lido di Venezia</strong></a>. Grab a lounge spot at one of the beach clubs or walk to the quieter <a class="itin-link" href="https://www.google.com/maps/place/Spiaggia+degli+Alberoni/" target="_blank"><strong>Alberoni beach</strong></a> at the island's southern tip. Relax, swim, decompress.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Back in Venice proper, dinner at a neighborhood osteria in <strong>Castello</strong> — the most residential and least touristy of Venice's six districts.</div>
+      </div>
+    </div>
+    <div class="tip">Buy a <a class="itin-link" href="https://www.veneziaunica.it/en" target="_blank">48-hour vaporetto pass</a> (€40/person) for unlimited water bus rides — it pays for itself quickly on island-hopping days.</div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-label">Day 5 — Venice</div>
+    <h3>Hidden Venice & the Water</h3>
+    <div class="location">Venice — Cannaregio, off-the-beaten-path</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">9:30 AM</div>
+        <div class="desc"><a class="itin-link" href="https://www.rowvenice.org/" target="_blank"><strong>Row Venice</strong></a> — a 90-minute rowing lesson on Venice's back canals taught by local women. You'll learn to row Venetian-style standing up, gliding through canals tourists never see. ~€110 for a small group. This is the kind of experience you'll talk about for decades.</div>
+      </div>
+      <div class="activity">
+        <div class="time">12:00 PM</div>
+        <div class="desc">Explore <strong>Cannaregio</strong> — visit the Jewish Ghetto (the world's first), peek into the <a class="itin-link" href="https://www.google.com/maps/place/Libreria+Acqua+Alta/" target="_blank"><strong>Libreria Acqua Alta</strong></a> (books stored in bathtubs and gondolas), and walk the narrow <strong>Calle Varisco</strong> (just 53cm wide).</div>
+      </div>
+      <div class="activity">
+        <div class="time">3:00 PM</div>
+        <div class="desc"><strong>Free rooftop terrace</strong> at the <a class="itin-link" href="https://www.dfrsvenezia.com/en/" target="_blank">T Fondaco dei Tedeschi</a> department store near Rialto Bridge — stunning Grand Canal views, no charge, far less crowded than the Campanile.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Final Venice evening: sunset walk along the <a class="itin-link" href="https://www.google.com/maps/place/Fondamenta+della+Misericordia/" target="_blank"><strong>Fondamenta della Misericordia</strong></a> in Cannaregio (locals' favorite evening hangout with canal-side bars). Toast to the trip with a Venetian Spritz.</div>
+      </div>
+    </div>
+    <div class="tip">For your "off the beaten path" streak: search for the Campo dei Mori statues in Cannaregio — 4 mysterious medieval merchant figures embedded into building walls, including one with a metal nose.</div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card travel">
+    <div class="day-label">Day 6 — Scenic Train Day</div>
+    <h3>Venice → Cinque Terre</h3>
+    <div class="location">Venice Santa Lucia → La Spezia → Cinque Terre villages</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">8:30 AM</div>
+        <div class="desc">Depart <a class="itin-link" href="https://www.trenitalia.com/en.html" target="_blank"><strong>Venezia Santa Lucia</strong></a> station on a <a class="itin-link" href="https://www.trenitalia.com/en/frecce.html" target="_blank">Frecciarossa</a> high-speed train toward Milan, then connect to an Intercity train to <strong>Monterosso al Mare</strong> or <strong>La Spezia</strong>. Total journey: ~5–6 hours with one change. The scenery transitions from the Veneto plains to the dramatic Ligurian coastline.</div>
+      </div>
+      <div class="activity">
+        <div class="time">3:00 PM</div>
+        <div class="desc">Arrive and check into accommodation in <strong>Manarola or Riomaggiore</strong> (quieter than Monterosso, more atmospheric). Drop bags and take the <a class="itin-link" href="https://card.parconazionale5terre.it/" target="_blank"><strong>Cinque Terre Express</strong></a> train to explore a village or two.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Dinner overlooking the sea at a tiny trattoria in <strong>Vernazza</strong> — the most photogenic of the five villages. Fresh pesto, focaccia, and the local Sciacchetrà wine.</div>
+      </div>
+    </div>
+    <div class="tip">Buy a <a class="itin-link" href="https://card.parconazionale5terre.it/" target="_blank">Cinque Terre Treno MS Card</a> for unlimited train travel between the five villages plus hiking trail access. In 2025 this was ~€18.50/day. The Via dell'Amore (Path of Love) reopened in 2025 — check if reservations are needed.</div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-label">Day 7 — Cinque Terre</div>
+    <h3>Hiking, Swimming & Coastal Magic</h3>
+    <div class="location">Cinque Terre — Vernazza to Monterosso trail</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">8:00 AM</div>
+        <div class="desc">Hike the <a class="itin-link" href="https://www.parconazionale5terre.it/en/" target="_blank"><strong>Vernazza → Monterosso trail</strong></a> (the best of the Cinque Terre hikes, ~2 hours, moderate). Vineyards, olive groves, cliffs, and unforgettable views of the villages below. Go early to beat the heat and crowds.</div>
+      </div>
+      <div class="activity">
+        <div class="time">11:00 AM</div>
+        <div class="desc"><a class="itin-link" href="https://www.google.com/maps/place/Spiaggia+di+Monterosso/" target="_blank"><strong>Beach time in Monterosso</strong></a> — the only village with a proper sandy beach. Rent an umbrella and two loungers (~€25) and swim in the turquoise Ligurian Sea.</div>
+      </div>
+      <div class="activity">
+        <div class="time">2:00 PM</div>
+        <div class="desc">Take a <strong>ferry between the villages</strong> for a different coastal perspective. The boat views looking back at the painted houses clinging to the cliffs are extraordinary.</div>
+      </div>
+      <div class="activity">
+        <div class="time">5:00 PM</div>
+        <div class="desc">Walk the <a class="itin-link" href="https://www.viadellamore.info/" target="_blank"><strong>Via dell'Amore</strong></a> (if open) between Riomaggiore and Manarola — the famous cliffside path of love. Just 1km, 30 minutes, but unforgettable.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card travel">
+    <div class="day-label">Day 8 — Scenic Train Day</div>
+    <h3>Cinque Terre → Nice (French Riviera)</h3>
+    <div class="location">Monterosso → Ventimiglia → Nice-Ville</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">9:00 AM</div>
+        <div class="desc">Board the train from Monterosso or La Spezia, connecting through <strong>Genova</strong> and along the Italian Riviera toward <strong>Ventimiglia</strong> (the Italian-French border). This ~4-hour stretch hugs the Mediterranean coast — rocky headlands, yacht-filled bays, and pastel-colored villages slide past your window.</div>
+      </div>
+      <div class="activity">
+        <div class="time">1:00 PM</div>
+        <div class="desc">Cross into France at Ventimiglia. Continue to <strong>Nice-Ville</strong> (~1 hour). The French Riviera coastline from Menton to Nice is breathtaking from the train.</div>
+      </div>
+      <div class="activity">
+        <div class="time">3:00 PM</div>
+        <div class="desc">Check into your hotel in Nice. Walk the <a class="itin-link" href="https://en.wikipedia.org/wiki/Promenade_des_Anglais" target="_blank"><strong>Promenade des Anglais</strong></a> along the famous pebbly beach. Relax and take in the light that made the Impressionists fall in love.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Dinner in <a class="itin-link" href="https://www.google.com/maps/place/Vieux-Nice/" target="_blank"><strong>Vieux Nice</strong></a> (Old Town) — try socca (chickpea crepes), pissaladière, and a glass of rosé at a street-side café.</div>
+      </div>
+    </div>
+    <div class="tip">This is one of Europe's most scenic rail corridors. Sit on the LEFT side of the train (facing forward) for the best sea views between Genova and Nice.</div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-card travel">
+    <div class="day-label">Day 9 — Scenic Train Day + Arrival</div>
+    <h3>Nice → Barcelona</h3>
+    <div class="location">Nice-Ville → Marseille → Barcelona Sants</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">8:00 AM</div>
+        <div class="desc">Morning along the Nice waterfront or a quick visit to the hilltop <a class="itin-link" href="https://www.google.com/maps/place/Castle+Hill,+Nice/" target="_blank"><strong>Castle Hill park</strong></a> for panoramic views of the bay and coastline.</div>
+      </div>
+      <div class="activity">
+        <div class="time">10:00 AM</div>
+        <div class="desc">Train from Nice to <strong>Marseille St-Charles</strong> (~2.5 hrs). The coast between Nice and Toulon passes rocky headlands, yacht marinas, and the Château d'If (inspiration for The Count of Monte Cristo) visible from the train as you approach Marseille.</div>
+      </div>
+      <div class="activity">
+        <div class="time">1:00 PM</div>
+        <div class="desc">Connect to a <a class="itin-link" href="https://www.sncf-connect.com/en-en/" target="_blank"><strong>TGV high-speed train</strong></a> from Marseille to <strong>Barcelona Sants</strong> (~4.5 hrs). Between Montpellier and Perpignan, watch for flocks of flamingos on the coastal lakes. After Perpignan, the snow-capped <strong>Mount Canigou</strong> in the Pyrenees dominates the horizon on your right as you cross into Spain.</div>
+      </div>
+      <div class="activity">
+        <div class="time">6:30 PM</div>
+        <div class="desc">Arrive in Barcelona. Check in near the <strong>Gràcia or Eixample neighborhood</strong>. Evening stroll and tapas dinner on the streets of Gràcia — Barcelona's most local, least touristy quarter.</div>
+      </div>
+    </div>
+    <div class="tip">The Nice → Marseille → Barcelona train journey is one of the great Mediterranean crossings. Book your Marseille → Barcelona TGV on <a class="itin-link" href="https://www.sncf-connect.com/en-en/" target="_blank">SNCF</a> 3–4 months ahead for the best fares (~€39–79).</div>
+  </div>
+
+  <!-- DAY 10 -->
+  <div class="day-card">
+    <div class="day-label">Day 10 — Barcelona</div>
+    <h3>Gaudí, Gothic & Gràcia</h3>
+    <div class="location">Barcelona — Eixample, Gothic Quarter, Gràcia</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">9:00 AM</div>
+        <div class="desc"><a class="itin-link" href="https://sagradafamilia.org/en/tickets" target="_blank"><strong>Basílica de la Sagrada Família</strong></a> — your must-see. Book the earliest timed entry you can (tickets go on sale ~2 months ahead). The interior is unlike any church on earth: tree-trunk columns, kaleidoscopic stained glass that fills the nave with color. Add the tower access for views. You will be stunned.</div>
+      </div>
+      <div class="activity">
+        <div class="time">12:00 PM</div>
+        <div class="desc">Walk through the <strong>Eixample</strong> district to see Gaudí's exteriors: <a class="itin-link" href="https://www.casabatllo.es/en/" target="_blank">Casa Batlló</a> and <a class="itin-link" href="https://www.lapedrera.com/en" target="_blank">Casa Milà (La Pedrera)</a> along Passeig de Gràcia. Enter one if you like — <a class="itin-link" href="https://casavicens.org/en/" target="_blank">Casa Vicens</a> in nearby Gràcia is less crowded and equally fascinating.</div>
+      </div>
+      <div class="activity">
+        <div class="time">2:30 PM</div>
+        <div class="desc">Lunch in <strong>Gràcia</strong> around Plaça del Sol — the local hangout. Try the <a class="itin-link" href="https://www.google.com/maps/place/Mercat+de+la+Llibertat/" target="_blank"><strong>Mercat de la Llibertat</strong></a> instead of the tourist-heavy La Boqueria.</div>
+      </div>
+      <div class="activity">
+        <div class="time">4:30 PM</div>
+        <div class="desc">Explore the <a class="itin-link" href="https://www.barcelonaturisme.com/wv3/en/page/327/barri-gotic.html" target="_blank"><strong>Gothic Quarter (Barri Gòtic)</strong></a> — narrow medieval streets, hidden plazas, and the stunning Barcelona Cathedral. Wander into El Born for the <a class="itin-link" href="https://elbornculturaimemoria.barcelona.cat/en/" target="_blank"><strong>Born Cultural Centre</strong></a> with its exposed 18th-century archaeological ruins (free entry).</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Sunset from the <a class="itin-link" href="https://www.google.com/maps/place/Bunkers+del+Carmel/" target="_blank"><strong>Bunkers del Carmel</strong></a> — a former Civil War anti-aircraft battery turned locals' favorite panoramic viewpoint. Bring a bottle of cava and enjoy a 360° view of all of Barcelona. Free, uncrowded, unforgettable.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 11 -->
+  <div class="day-card relax">
+    <div class="day-label">Day 11 — Barcelona (Relax Day)</div>
+    <h3>Beach, Coast & Catalan Life</h3>
+    <div class="location">Barcelona — Barceloneta, Badalona, or Sitges day trip</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc"><strong>Sleep in</strong>. Leisurely breakfast at a café in Gràcia. This is your relax day — no alarms, no itinerary. Wander at your own pace.</div>
+      </div>
+      <div class="activity">
+        <div class="time">11:00 AM</div>
+        <div class="desc">Option A: Head to the beach at <a class="itin-link" href="https://www.google.com/maps/place/Badalona/" target="_blank"><strong>Badalona</strong></a> (20 min by train from Barcelona) for a quieter, more local coastal experience. Rent a kayak or paddleboard and enjoy a <em>chiringuito</em> (beach bar) lunch.<br><br>Option B: Day trip to <a class="itin-link" href="https://www.sitgestur.cat/en" target="_blank"><strong>Sitges</strong></a> (35 min by train) — a gorgeous coastal town with charming old streets, beautiful beaches, and phenomenal seafood. Much quieter than Barcelona's beaches.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Final dinner in <strong>El Raval or Poble-Sec</strong> — Barcelona's most ethnically diverse neighborhoods with incredible food at every price point. Walk through the Poble-Sec street art scene afterward.</div>
+      </div>
+    </div>
+    <div class="tip">If visiting in early October, check if the Sitges International Fantastic Film Festival is happening — the town buzzes with energy during the festival.</div>
+  </div>
+
+  <!-- DAY 12 -->
+  <div class="day-card travel">
+    <div class="day-label">Day 12 — Departure</div>
+    <h3>Barcelona → Home</h3>
+    <div class="location">Barcelona El Prat (BCN) → Portland/Eugene</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc">Depending on flight time, grab one last café con leche and a <em>xuixo</em> (Catalan pastry filled with crema catalana). Head to <strong>Barcelona El Prat Airport</strong> via <a class="itin-link" href="https://www.aerobusbcn.com/en" target="_blank">Aerobus</a> (~35 min from Plaça Catalunya, ~€7/person). Fly home with one connection, arriving same day.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ITINERARY B -->
+<div class="section" id="option-b">
+  <div class="section-header">
+    <h2>Itinerary B — Deep Venice & Direct to Barcelona</h2>
+    <div class="rule"></div>
+    <p>A fourth full day in Venice, still visiting Cinque Terre, but flying Genoa/Pisa → Barcelona instead of train through Nice. More time relaxing, less time on trains.</p>
+  </div>
+
+  <div class="day-card travel">
+    <div class="day-label">Days 1–2</div>
+    <h3>Travel & Arrive in Venice</h3>
+    <div class="location">Eugene → Venice</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A. Fly in, water bus to your hotel, first evening cicchetti crawl.</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-label">Days 3–4</div>
+    <h3>Venice: Sights & Islands</h3>
+    <div class="location">Venice — San Marco, Dorsoduro, Burano, Torcello</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A Days 3–4: St. Mark's, Rialto Market, Dorsoduro exploration, lagoon island day (Burano, Torcello, Lido beaches).</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-label">Day 5 — Venice</div>
+    <h3>Hidden Venice & Pellestrina</h3>
+    <div class="location">Venice — Cannaregio + Pellestrina Island</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc"><strong>Row Venice</strong> rowing lesson on the back canals (same as Itinerary A Day 5). Then explore Cannaregio's hidden spots: the Jewish Ghetto, Libreria Acqua Alta, Campo dei Mori.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Afternoon</div>
+        <div class="desc">Take the vaporetto + bus to <a class="itin-link" href="https://en.wikipedia.org/wiki/Pellestrina" target="_blank"><strong>Pellestrina Island</strong></a> — a long, thin fishing island in the lagoon that almost no tourists visit. Walk or cycle to <a class="itin-link" href="https://www.google.com/maps/place/Spiaggia+Ca%27+Roman/" target="_blank"><strong>Spiaggia Ca' Roman</strong></a>, a protected nature beach at the island's southern tip, managed by the Italian bird conservation society. Wild, quiet, and spectacularly beautiful.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Back in Venice: final dinner and evening passeggiata along the Zattere waterfront in Dorsoduro, watching boats cross the Giudecca Canal as the sky turns pink.</div>
+      </div>
+    </div>
+    <div class="tip">Pellestrina is the ultimate "off the beaten path" Venice experience. The island has a handful of simple fish restaurants where you'll be the only non-local. This is the real Venetian lagoon life.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-label">Day 6 — Extra Venice Day</div>
+    <h3>Your Venice, Your Way</h3>
+    <div class="location">Venice — flexible</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc"><a class="itin-link" href="https://www.venicekayak.com/" target="_blank"><strong>Kayak the canals</strong> with Venice Kayak</a> — paddle through quiet waterways most gondolas don't go. Or revisit a favorite neighborhood.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Afternoon</div>
+        <div class="desc">Visit the <a class="itin-link" href="https://www.guggenheim-venice.it/en/" target="_blank"><strong>Peggy Guggenheim Collection</strong></a> in Dorsoduro (small, world-class modern art in her former palazzo). Or take a <strong>cooking class</strong> to learn Venetian cuisine — risotto, fresh pasta, seafood.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Splurge dinner: book a table at a canal-side restaurant and watch the gondolas glide by as you toast to 4 extraordinary days in Venice.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card travel">
+    <div class="day-label">Day 7 — Scenic Train</div>
+    <h3>Venice → Cinque Terre</h3>
+    <div class="location">Venice → La Spezia/Manarola</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A Day 6. High-speed train to Cinque Terre (~5–6 hrs), check in, explore a village, seaside dinner.</div></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-label">Day 8 — Cinque Terre</div>
+    <h3>Hiking, Swimming & Ferries</h3>
+    <div class="location">Cinque Terre villages</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A Day 7. Hike Vernazza → Monterosso, beach time, ferry between villages, Via dell'Amore.</div></div>
+    </div>
+  </div>
+
+  <div class="day-card travel">
+    <div class="day-label">Day 9 — Fly to Barcelona</div>
+    <h3>Cinque Terre → Pisa → Barcelona</h3>
+    <div class="location">La Spezia → Pisa Centrale → Pisa Airport → Barcelona</div>
+    <div class="activities">
+      <div class="activity">
+        <div class="time">Morning</div>
+        <div class="desc">Train from <strong>La Spezia to Pisa</strong> (~1–1.5 hours). Optional: quick stop to see the <a class="itin-link" href="https://www.opapisa.it/en/" target="_blank"><strong>Leaning Tower</strong></a> (10-min walk from Pisa Centrale). Continue to <strong>Pisa Airport</strong>.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Afternoon</div>
+        <div class="desc"><strong>Budget flight Pisa → Barcelona</strong> (~1.5 hrs). Ryanair, Vueling, and easyJet run this route frequently for €30–80/person if booked early. Arrive Barcelona mid-afternoon.</div>
+      </div>
+      <div class="activity">
+        <div class="time">Evening</div>
+        <div class="desc">Check into your Barcelona hotel. Evening exploring <strong>Gràcia neighborhood</strong> — tapas, local bars, relaxed ambiance.</div>
+      </div>
+    </div>
+    <div class="tip">This option trades the Nice overnight and French Riviera train for an extra full day in Venice. You lose one scenic train segment but gain what many travelers say is the most magical city in Europe — more time in Venice.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-label">Days 10–11</div>
+    <h3>Barcelona</h3>
+    <div class="location">Barcelona</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A Days 10–11. Sagrada Família, Gothic Quarter, Gràcia, Bunkers del Carmel sunset, beach/Sitges day trip, final dinner.</div></div>
+    </div>
+  </div>
+
+  <div class="day-card travel">
+    <div class="day-label">Day 12</div>
+    <h3>Barcelona → Home</h3>
+    <div class="location">Barcelona El Prat → Portland/Eugene</div>
+    <div class="activities">
+      <div class="activity"><div class="desc">Same as Itinerary A. Fly home with one connection.</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; padding: 1.5rem; background: var(--white); border-radius: 12px; border-left: 4px solid var(--terracotta);">
+    <h4 style="color: var(--navy); margin-bottom: 0.5rem;">Itinerary A vs. B — Quick Comparison</h4>
+    <p style="font-size: 0.93rem; color: var(--text-light); line-height: 1.7;"><strong>Choose A</strong> if scenic train travel is a top priority and you want the French Riviera experience (Nice overnight, Mediterranean coastal rail). You'll spend more time on trains but the journey itself is a highlight.<br><br><strong>Choose B</strong> if you want maximum time in Venice (4 full days instead of 3), a slightly simpler logistics day (budget flight vs. full day of trains), and don't mind skipping Nice. Budget flight Pisa → Barcelona is often cheaper than the train through France.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BUDGET -->
+<div class="section" id="budget">
+  <div class="section-header">
+    <h2>Budget Breakdown</h2>
+    <div class="rule"></div>
+    <p>Detailed estimate for 2 adults, 12 days. Ranges reflect smart-budget to comfortable mid-range spending. All figures in USD.</p>
+  </div>
+
+  <div class="budget-section">
+    <table class="budget-table">
+      <thead>
+        <tr><th>Category</th><th>Details</th><th>Estimated Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">✈️ Flights</td></tr>
+        <tr><td>Portland → Venice (2 pax)</td><td>Open-jaw, economy. Book 6+ months ahead. September shoulder season pricing.</td><td>$1,200–$1,600</td></tr>
+        <tr><td>Barcelona → Portland (2 pax)</td><td>Included in open-jaw above, or one-way return.</td><td>Included</td></tr>
+        <tr><td>Pisa → Barcelona (Itin B only)</td><td>Budget carrier. Book 3+ months ahead.</td><td>$60–$160</td></tr>
+
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">🏨 Accommodation (10 nights)</td></tr>
+        <tr><td>Venice (4 nights)</td><td>3-star hotel or apartment in Cannaregio/Dorsoduro. September average.</td><td>$560–$900</td></tr>
+        <tr><td>Cinque Terre (2 nights)</td><td>Guesthouse or small hotel in Manarola/Riomaggiore.</td><td>$240–$400</td></tr>
+        <tr><td>Nice (1 night — Itin A only)</td><td>Mid-range hotel in Vieux Nice or near the promenade.</td><td>$100–$180</td></tr>
+        <tr><td>Barcelona (3 nights)</td><td>3-star hotel or apartment in Gràcia/Eixample.</td><td>$330–$520</td></tr>
+
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">🚂 Trains</td></tr>
+        <tr><td>Venice → La Spezia</td><td>Frecciarossa + regional. Book on <a class="itin-link" href="https://www.trenitalia.com/en.html" target="_blank">Trenitalia</a>.</td><td>$60–$120</td></tr>
+        <tr><td>Cinque Terre day pass</td><td>Cinque Terre Treno MS Card × 2 days × 2 pax</td><td>$75–$100</td></tr>
+        <tr><td>La Spezia → Nice (Itin A)</td><td>Regional trains via Ventimiglia. Book on <a class="itin-link" href="https://www.trenitalia.com/en.html" target="_blank">Trenitalia</a>/<a class="itin-link" href="https://www.sncf-connect.com/en-en/" target="_blank">SNCF</a>.</td><td>$70–$140</td></tr>
+        <tr><td>Nice → Barcelona (Itin A)</td><td>Via Marseille, TGV high-speed. Book on <a class="itin-link" href="https://www.sncf-connect.com/en-en/" target="_blank">SNCF</a>.</td><td>$80–$200</td></tr>
+        <tr><td>Venice vaporetto passes</td><td>48-hr pass × 2 pax</td><td>$80–$90</td></tr>
+        <tr><td>Airport transfers</td><td>Alilaguna water bus VCE, Aerobus BCN</td><td>$55–$70</td></tr>
+
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">🍝 Food & Drink</td></tr>
+        <tr><td>10 days × 2 adults</td><td>Mix of markets/bakeries for breakfast, mid-range trattoria lunch, nice dinner. Wine with meals. Budget ~$80–120/day for two.</td><td>$800–$1,200</td></tr>
+
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">🎭 Activities & Experiences</td></tr>
+        <tr><td>Venice gondola ride</td><td>~30 minutes, evening</td><td>$80–$110</td></tr>
+        <tr><td>Row Venice class</td><td>Small group rowing lesson</td><td>$110–$130</td></tr>
+        <tr><td>Venice museum entries</td><td>St. Mark's, Scuola Grande, Guggenheim, etc.</td><td>$60–$90</td></tr>
+        <tr><td>Cinque Terre ferry</td><td>Day ferry pass or one-way tickets × 2</td><td>$40–$60</td></tr>
+        <tr><td>Sagrada Família (2 tickets)</td><td>Including tower access</td><td>$75–$100</td></tr>
+        <tr><td>Barcelona activities</td><td>Beach rental, Sitges day trip train, museum entries</td><td>$60–$100</td></tr>
+
+        <tr><td colspan="3" class="cat" style="padding-top: 1.5rem;">📦 Miscellaneous</td></tr>
+        <tr><td>Travel insurance</td><td>12-day comprehensive trip insurance × 2</td><td>$100–$200</td></tr>
+        <tr><td>Venice tourist tax</td><td>~€5/person/day</td><td>$40–$50</td></tr>
+        <tr><td>Barcelona tourist tax</td><td>~€3.25/person/day</td><td>$20–$25</td></tr>
+        <tr><td>SIM/eSIM data</td><td>Airalo or similar European eSIM, 10GB</td><td>$15–$30</td></tr>
+        <tr><td>Souvenirs & extras</td><td>Murano glass, leather goods, etc.</td><td>$100–$300</td></tr>
+
+        <tr class="subtotal"><td>Estimated Total</td><td></td><td>$4,550–$7,000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="budget-range">
+      <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem;">Estimated Total Range for 2 Adults</div>
+      <div class="total">$5,500 – $7,500</div>
+      <div style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--sand);">Well within your $6,000–$8,000 budget with room for splurges</div>
+    </div>
+
+    <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-light); line-height: 1.7;">
+      <strong>Budget-saving tips:</strong> Book open-jaw flights early (fly into VCE, out of BCN). Use <a class="itin-link" href="https://www.trenitalia.com/en.html" target="_blank">Trenitalia's</a> "Super Economy" fares for Italian trains (non-refundable, cheapest). Eat lunch as your big meal (restaurants are cheaper at midday). Stay in apartments in Venice for 4 nights — you'll save on breakfast and can cook some meals. Download the <a class="itin-link" href="https://www.thetrainline.com/" target="_blank">Trainline</a> app to compare all European train operators in one place.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONSIDERATIONS -->
+<div class="section" id="consider">
+  <div class="section-header">
+    <h2>Places & Activities to Consider</h2>
+    <div class="rule"></div>
+    <p>Additional experiences that match your interests — all off the beaten path, on the water, or deeply local.</p>
+  </div>
+
+  <div class="consider-grid">
+    <div class="consider-card">
+      <span class="tag offbeat">Off the beaten path</span> <span class="tag water">Water</span>
+      <h4>Kayak Venice's Hidden Canals</h4>
+      <p>Venice Kayak offers guided paddles through the quieter canals of Castello and the lagoon. You'll see parts of Venice unreachable by gondola or vaporetto. A unique, active way to experience the city.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag offbeat">Off the beaten path</span>
+      <h4>Lio Piccolo & Lagoon Flamingos</h4>
+      <p>A tiny hamlet in the northern Venetian lagoon where wild pink flamingos live. Take a vaporetto to Punta Sabbioni, then cycle to Lio Piccolo. Surreal, empty, and utterly magical.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag adventure">Adventure</span>
+      <h4>Cinque Terre Sunset Boat Cruise</h4>
+      <p>Private or small-group boats depart from La Spezia or Riomaggiore for sunset cruises along the coast. The five villages lit by golden hour from the water is indescribable.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag relax">Relax</span> <span class="tag water">Water</span>
+      <h4>Pellestrina: The Secret Island</h4>
+      <p>Venice's forgotten island. A thin strip of land between the lagoon and the Adriatic, populated almost entirely by fishermen. Ca' Roman beach at the southern tip is wild, quiet, protected nature.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag offbeat">Off the beaten path</span>
+      <h4>Figueres & the Dalí Museum</h4>
+      <p>If taking the train from Nice to Barcelona (Itinerary A), you can break the journey at Figueres, Spain — home to the wildly surreal Salvador Dalí Theatre-Museum. An hour from Barcelona by local train.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag adventure">Adventure</span>
+      <h4>Bunkers del Carmel, Barcelona</h4>
+      <p>A former Civil War anti-aircraft battery turned into Barcelona's best-kept-secret viewpoint. Locals bring wine and blankets for sunset. Free, uncrowded, extraordinary 360° views.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag relax">Relax</span>
+      <h4>AIRE Ancient Baths, Barcelona</h4>
+      <p>A thermal bath experience in a beautifully restored medieval building in El Born. Perfect for a relaxation day — warm pools, cold plunges, candlelight, and massages. Book ahead.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag offbeat">Off the beaten path</span>
+      <h4>Sarrià Neighborhood, Barcelona</h4>
+      <p>A former independent village now absorbed into Barcelona, but retaining its small-town feel. Quiet plazas, narrow sloping streets, and Gaudí's very first commission: the Güell Pavilions with a wrought-iron dragon gate.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag adventure">Adventure</span> <span class="tag water">Water</span>
+      <h4>Badalona Beach & Kayaking</h4>
+      <p>Just 20 minutes by train from Barcelona — a proper beach town with fewer tourists, kayak and paddleboard rentals, and the Pont del Petroli pier extending into the sea. Great chiringuitos (beach bars).</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag offbeat">Off the beaten path</span>
+      <h4>Els Encants Flea Market</h4>
+      <p>Barcelona's oldest and largest flea market, under a dramatic mirrored canopy. Over 500 vendors selling vintage clothes, antiques, curiosities. Open Mon, Wed, Fri, Sat mornings. Locals far outnumber tourists.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag relax">Relax</span>
+      <h4>Sitges Day Trip</h4>
+      <p>A gorgeous coastal town 35 minutes south of Barcelona by train. Beautiful beaches, a charming historic center, and outstanding seafood. In October, it hosts an international film festival.</p>
+    </div>
+    <div class="consider-card">
+      <span class="tag adventure">Adventure</span>
+      <h4>Montjuïc Cactus Garden</h4>
+      <p>An unexpected Barcelona gem: 6 hectares of over 800 species of succulents on a Montjuïc hillside, with views of the port and Mediterranean. Free entry, almost no tourists. An arid paradise.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LINKS -->
+<div class="section" id="links">
+  <div class="section-header">
+    <h2>Useful Resources & Links</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div>
+      <h4 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.2rem;">Booking Flights & Trains</h4>
+      <ul class="link-list">
+        <li><a href="https://www.google.com/travel/flights" target="_blank"><span class="link-label">Flight search</span>Google Flights — compare all carriers, open-jaw booking</a></li>
+        <li><a href="https://www.trenitalia.com/en.html" target="_blank"><span class="link-label">Italian trains</span>Trenitalia — Frecciarossa, Intercity, regional trains</a></li>
+        <li><a href="https://www.italotreno.com/en" target="_blank"><span class="link-label">Italian trains (alternative)</span>Italo — private high-speed Italian trains</a></li>
+        <li><a href="https://www.sncf-connect.com/en-en/" target="_blank"><span class="link-label">French trains</span>SNCF Connect — TGV tickets, Nice → Marseille → Barcelona</a></li>
+        <li><a href="https://www.thetrainline.com" target="_blank"><span class="link-label">All European trains</span>Trainline — compares all operators across countries</a></li>
+        <li><a href="https://www.seat61.com" target="_blank"><span class="link-label">Train travel bible</span>Seat61.com — the definitive guide to European train travel</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.2rem;">Venice</h4>
+      <ul class="link-list">
+        <li><a href="https://www.veneziaunica.it/en" target="_blank"><span class="link-label">Official Venice</span>Venezia Unica — vaporetto passes, museum tickets, tourist tax</a></li>
+        <li><a href="https://www.basilicasanmarco.it/en/" target="_blank"><span class="link-label">Skip the line</span>St. Mark's Basilica — advance reservation (€3)</a></li>
+        <li><a href="https://www.rowvenice.org" target="_blank"><span class="link-label">Must-do experience</span>Row Venice — Venetian rowing lessons on back canals</a></li>
+        <li><a href="https://www.alilaguna.it/en" target="_blank"><span class="link-label">Airport transfer</span>Alilaguna water bus — airport to Venice</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.2rem;">Cinque Terre</h4>
+      <ul class="link-list">
+        <li><a href="https://card.parconazionale5terre.it" target="_blank"><span class="link-label">Hiking & train pass</span>Cinque Terre Card — trail + train access</a></li>
+        <li><a href="https://www.viadellamore.info" target="_blank"><span class="link-label">Path of Love</span>Via dell'Amore — reservations & schedule</a></li>
+        <li><a href="https://laspeziaguide.com" target="_blank"><span class="link-label">Local guide</span>La Spezia Guide — insider tips for Cinque Terre</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.2rem;">Barcelona</h4>
+      <ul class="link-list">
+        <li><a href="https://sagradafamilia.org/en/tickets" target="_blank"><span class="link-label">Must-book</span>Sagrada Família — timed entry tickets</a></li>
+        <li><a href="https://www.barcelonaturisme.com/wv3/en/" target="_blank"><span class="link-label">Official Barcelona</span>Barcelona Tourism — city cards, events calendar</a></li>
+        <li><a href="https://befreetour.com/barcelona" target="_blank"><span class="link-label">Off-beat exploration</span>Free walking tours — tip-based, smaller groups</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CHECKLIST -->
+<div class="section" id="checklist">
+  <div class="section-header">
+    <h2>Pre-Trip Checklist</h2>
+    <div class="rule"></div>
+    <p>Everything you need to do before departure, organized by timeline.</p>
+  </div>
+
+  <div style="background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 20px rgba(0,0,0,0.04);">
+    <ul class="checklist">
+      <li><div class="check"></div><div><span class="timeline-label">12+ months out (Now!)</span><strong>Check passports.</strong> Both passports must be valid for at least 6 months beyond your return date (April 2028). If expired or expiring soon, renew now — processing takes 6–8 weeks (or 2–3 weeks expedited).</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">12+ months out</span><strong>Verify ETIAS requirement.</strong> As of 2025, the EU's ETIAS travel authorization may be required for US travelers. Check <a class="itin-link" href="https://travel-europe.europa.eu/etias_en" target="_blank" style="color: var(--sea);">travel-europe.europa.eu/etias</a> for the latest — it's a simple online application (~€7), valid for 3 years.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">10–12 months out</span><strong>Book flights.</strong> Search for open-jaw tickets (fly into Venice VCE, out of Barcelona BCN). Use Google Flights price tracking. Book when you see a round-trip price of ~$600–800/person or less.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">10–12 months out</span><strong>Book Venice accommodation.</strong> September/October is still high-demand season. Apartments book fast in desirable areas like Dorsoduro and Cannaregio. Airbnb or Booking.com. Look for a quiet canal-side apartment.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">8–10 months out</span><strong>Book Cinque Terre & Barcelona accommodation.</strong> Cinque Terre has very limited rooms — don't wait. Barcelona has more supply but Gràcia apartments go fast.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">6 months out</span><strong>Book Italian trains.</strong> <a class="itin-link" href="https://www.trenitalia.com/en.html" target="_blank">Trenitalia</a> releases "Super Economy" fares ~4 months ahead. The Venice → Milan → La Spezia route is heavily discounted when booked early.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">6 months out</span><strong>Book <a class="itin-link" href="https://www.rowvenice.org/" target="_blank">Row Venice</a>.</strong> They fill up fast in September/October. Email them early to secure your preferred date/time.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">4 months out</span><strong>Book French/Spanish trains (Itinerary A).</strong> <a class="itin-link" href="https://www.sncf-connect.com/en-en/" target="_blank">SNCF</a> releases TGV tickets ~3–4 months ahead. The Marseille → Barcelona TGV at €39–79 sells fast.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">3 months out</span><strong>Book <a class="itin-link" href="https://sagradafamilia.org/en/tickets" target="_blank">Sagrada Família tickets</a>.</strong> Timed entry goes on sale ~2 months ahead and popular time slots sell out. Choose the earliest morning slot available. Add tower access.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">3 months out</span><strong>Book <a class="itin-link" href="https://www.basilicasanmarco.it/en/" target="_blank">St. Mark's Basilica reservation</a> (€3).</strong> Skip-the-line reservation.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">2 months out</span><strong>Purchase travel insurance.</strong> Comprehensive policy covering trip cancellation, medical emergencies, and baggage. World Nomads, Allianz, or through your credit card benefits.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">2 months out</span><strong>Get an eSIM.</strong> <a class="itin-link" href="https://www.airalo.com/" target="_blank">Airalo</a>, <a class="itin-link" href="https://www.holafly.com/" target="_blank">Holafly</a>, or similar — buy a Europe-wide data eSIM. Much cheaper than international roaming. 10GB should cover 12 days easily.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">1 month out</span><strong>Notify your bank.</strong> Set travel notifications on all credit/debit cards for Italy, France, and Spain. Confirm no foreign transaction fees (or get a card without them — Chase Sapphire, Capital One Venture).</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">1 month out</span><strong>Download essential apps:</strong> <a class="itin-link" href="https://www.thetrainline.com/" target="_blank">Trainline</a> (trains), <a class="itin-link" href="https://www.alilaguna.it/en/" target="_blank">Alilaguna</a> (Venice water bus), Google Maps (download offline maps for Venice, Cinque Terre, Barcelona), Google Translate (Italian, Spanish, French offline).</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">1 week out</span><strong>Pack light.</strong> You're moving between 3–4 cities by train. One carry-on suitcase + personal bag each, max. Cobblestones and stairs will punish heavy luggage. Comfortable walking shoes are non-negotiable.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">1 week out</span><strong>Print key confirmations.</strong> Flight itinerary, hotel bookings, train tickets, Sagrada Família tickets. Phone batteries die; paper doesn't.</div></li>
+      <li><div class="check"></div><div><span class="timeline-label">Day of departure</span><strong>Bring:</strong> Passports, travel insurance card, printed confirmations, euros (withdraw from ATM upon arrival for best rate), a universal power adapter (EU Type C/F), and a reusable water bottle.</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="closing">"The world is a book, and those who do not travel read only one page."</div>
+  <p style="margin-bottom: 0.5rem;">This plan was crafted with care for Alvah & family.</p>
+  <p style="font-size: 0.75rem; color: rgba(212,197,160,0.6);">Prices are estimated based on 2025–2026 data and may vary. Always verify current pricing when booking.</p>
+</div>
+
+<script>
+// Initialize map
+document.addEventListener('DOMContentLoaded', function() {
+  const map = L.map('route-map').setView([43.5, 6.5], 5);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  const locations = [
+    { name: "Venice", lat: 45.4408, lng: 12.3155, desc: "3-4 full days — your home base", icon: "🏛️" },
+    { name: "Cinque Terre", lat: 44.1461, lng: 9.6580, desc: "2 days — hiking, beaches, ferries", icon: "🏖️" },
+    { name: "Nice", lat: 43.7102, lng: 7.2620, desc: "1 night (Itinerary A) — French Riviera", icon: "🌊" },
+    { name: "Barcelona", lat: 41.3874, lng: 2.1686, desc: "2-3 days — Sagrada Família & more", icon: "⛪" }
+  ];
+
+  const routeCoords = [
+    [45.4408, 12.3155],  // Venice
+    [45.4643, 9.1900],   // Milan (transit)
+    [44.4056, 8.9463],   // Genoa (transit)
+    [44.1461, 9.6580],   // Cinque Terre
+    [44.0576, 9.8644],   // La Spezia
+    [43.8777, 10.0143],  // curve
+    [43.7102, 7.2620],   // Nice
+    [43.2965, 5.3698],   // Marseille
+    [43.6047, 3.8807],   // Montpellier
+    [42.6977, 2.8954],   // Perpignan
+    [41.3874, 2.1686]    // Barcelona
+  ];
+
+  // Draw route polyline
+  L.polyline(routeCoords, {
+    color: '#c9a94e',
+    weight: 3,
+    opacity: 0.8,
+    dashArray: '8, 8',
+    smoothFactor: 2
+  }).addTo(map);
+
+  // Add markers
+  locations.forEach(loc => {
+    const marker = L.divIcon({
+      html: `<div style="background: #1a1f3a; color: #e8d48b; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 2px solid #c9a94e; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">${loc.icon}</div>`,
+      className: '',
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
+    L.marker([loc.lat, loc.lng], { icon: marker })
+      .addTo(map)
+      .bindPopup(`<strong style="font-size: 14px;">${loc.name}</strong><br><span style="font-size: 12px; color: #666;">${loc.desc}</span>`, {
+        className: 'custom-popup'
+      });
+  });
+
+  // Flight lines (dashed, lighter)
+  // Eugene to Venice
+  L.polyline([[44.0521, -123.0868], [45.4408, 12.3155]], {
+    color: '#5da0ad',
+    weight: 2,
+    opacity: 0.5,
+    dashArray: '4, 8'
+  }).addTo(map);
+  // Barcelona to Eugene
+  L.polyline([[41.3874, 2.1686], [44.0521, -123.0868]], {
+    color: '#5da0ad',
+    weight: 2,
+    opacity: 0.5,
+    dashArray: '4, 8'
+  }).addTo(map);
+});
+</script>
+
+</body>
+</html>
